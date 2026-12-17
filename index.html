@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Youssef Chekalil</title>
+<meta name="claude:search" content="CV en ligne et portfolio illustré d'un étudiant en BUT Informatique qui cherche un stage en réseaux. On y coupe les liens d'un mini-réseau interactif, on regarde des commandes Cisco et Debian se taper dans un terminal, puis on parcourt compétences, parcours, loisirs et contact. Dessins animés bleu ciel et orange, aux couleurs des câbles Ethernet.">
+<meta name="description" content="Étudiant en 2e année de BUT Informatique à l'IUT de Lille, je cherche un stage en réseaux de 10 semaines à partir du 5 avril 2027.">
+<meta property="og:title" content="Youssef Chekalil, stage réseaux 2027">
+<meta property="og:description" content="BUT Informatique à l'IUT de Lille. Réseaux, Linux, sécurité. Disponible 10 semaines dès le 5 avril 2027.">
+<!-- Image affichée quand on partage le lien. Changez l'adresse si votre site en a une autre. -->
+<meta property="og:image" content="https://cyworkingaccount.github.io/apercu.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238fd3f2'/%3E%3Cpath d='M7 23 16 9l9 14' fill='none' stroke='%230c2536' stroke-width='3'/%3E%3Ccircle cx='16' cy='9' r='5' fill='%23ff7a2e'/%3E%3Ccircle cx='7' cy='23' r='4' fill='%230c2536'/%3E%3Ccircle cx='25' cy='23' r='4' fill='%230c2536'/%3E%3C/svg%3E">
+<style>
+/* Couleurs : câble console (bleu) + les quatre paires d'un câble Ethernet */
+@font-face{font-family:Sofia;src:url(fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:SofiaX;src:url(fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d29);--ink:light-dark(#0c2536,#eaf6fc);--soft:light-dark(#42596a,#a9c3d2);--console:light-dark(#8fd3f2,#0f4a68);--pale:light-dark(#e2f4fc,#10293a);--line:light-dark(#0c253626,#eaf6fc2e);--or:#ff7a2e;--ve:#1f9d55;--bl:#2176c7;--br:#8f5c35;--night:#0c2536}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sofia,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin-inline:auto;padding-inline:max(16px,4vw)}
+h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+h1,h2{font-family:SofiaX,"Arial Narrow",sans-serif;font-weight:800;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(40px,5.2vw,60px)}h3{font-size:21px;line-height:1.25;font-weight:750}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid transparent;border-radius:8px;font:700 17px/1 Sofia,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+/* Les dessins ne bougent que lorsqu'ils sont à l'écran */
+[data-live] :not([transform]){transform-box:fill-box}
+[data-live]:not(.on) *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rj.on .ok{fill:#4be38b!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ ACCUEIL ============ -->
+<style>
+.hero{background:var(--console);position:relative;overflow:hidden;--far:light-dark(#79c4e8,#14587b);--near:light-dark(#4b9dc6,#0a3247);--win:light-dark(#c9ebfa,#ffcf7d);--cloud:light-dark(#b9e5f9,#185f84)}
+.hero>.in{position:relative;z-index:1}
+.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cloud{fill:var(--cloud);animation:drift 60s linear infinite alternate}.cloud.b{animation-duration:85s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(180px)}}
+.city{display:block;position:relative;width:100%;height:clamp(96px,13vw,210px);margin-top:calc(-1*clamp(10px,2vw,36px))}
+.city .w{fill:var(--win);animation:lamp 9s steps(1) infinite}
+@keyframes lamp{0%,100%{opacity:1}55%{opacity:.25}80%{opacity:1}}
+#net.intro .wire{stroke-dasharray:1;animation:wire .5s both ease-out}
+#net.intro .rt{animation:pop .45s both cubic-bezier(.3,1.5,.5,1)}
+@keyframes wire{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(0)}to{transform:none}}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding-block:10px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-decoration:none}nav a:hover{text-decoration:underline}
+nav div{display:flex;gap:22px}
+.duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 40px;align-items:center;padding-block:clamp(12px,1.6vw,24px) 12px}
+h1{font-size:clamp(60px,8.4vw,112px);line-height:.84;letter-spacing:-.01em}
+.lead{font-size:clamp(19px,1.7vw,22px);line-height:1.42;margin-block:22px 26px;max-width:32em}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.pri{background:var(--night);color:#fff}.pri:hover{background:#173f5a}
+.sec{border-color:currentColor}.sec:hover{background:light-dark(#ffffff66,#ffffff1f)}
+#net{display:block;width:100%;height:auto;overflow:visible}
+#net text{font-family:Sofia,system-ui,sans-serif;font-weight:700;fill:var(--ink)}
+#net .lk{cursor:pointer}#net .lk:focus{outline:none}#net .lk:focus-visible .hit{stroke:#ff7a2e88}
+#net .hit{stroke:transparent;stroke-width:38;stroke-linecap:round}#net .lk:hover .hit{stroke:light-dark(#ffffff80,#ffffff24)}
+.say{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-top:10px;font-size:16px;line-height:1.4}
+.say p{flex:1 1 280px}.say strong{display:block;font-size:18px}
+#fix{min-height:44px;padding-inline:16px;font-size:16px;background:none;color:inherit;border-color:currentColor}#fix:disabled{opacity:0;pointer-events:none}
+@media(max-width:560px){#fix:disabled{display:none}}
+@media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}.city{margin-top:8px}}
+@media(max-width:460px){nav>a{display:none}nav div{width:100%;justify-content:space-between;gap:12px}}
+</style>
+<header class="hero" id="accueil" data-live>
+<svg class="sky" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  <path class="cloud" d="M90 150a26 26 0 0 1 8-50a38 38 0 0 1 72-10a38 38 0 0 1 44 60z"/>
+  <path class="cloud b" d="M560 92a20 20 0 0 1 6-38a30 30 0 0 1 56-8a29 29 0 0 1 34 46z"/>
+  <path class="cloud" d="M1090 118a28 28 0 0 1 10-54a42 42 0 0 1 78-8a40 40 0 0 1 46 62z"/>
+</svg><div class="in">
+  <nav aria-label="Navigation principale">
+    <a href="#accueil">Youssef Chekalil</a>
+    <div><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></div>
+  </nav>
+  <div class="duo">
+    <div>
+      <h1>Youssef Chekalil</h1>
+      <p class="lead">Étudiant en 2<sup>e</sup> année de BUT Informatique à l'IUT de Lille, je cherche un <b>stage en réseaux de 10 semaines, à partir du 5 avril 2027</b>.</p>
+      <div class="acts"><a class="btn pri" href="mailto:chekalilyoussef1@gmail.com?subject=Stage%20r%C3%A9seaux%202027">M'écrire</a><a class="btn sec" href="https://github.com/CYWorkingAccount/">Voir mon GitHub</a></div>
+    </div>
+    <div>
+      <svg id="net" viewBox="0 0 760 500" role="group" aria-label="Mini-réseau de six routeurs entre vous et Youssef. Chaque lien peut être coupé."></svg>
+      <div class="say"><p><strong id="route" aria-live="polite">Route : R1 → R2 → R4 → R6, coût 30</strong>Cliquez sur un lien pour le couper : le paquet prend le chemin le moins coûteux qui reste, comme avec OSPF.</p><button class="btn" id="fix" type="button" disabled>Rétablir les liens</button></div>
+    </div>
+  </div>
+</div>
+<svg class="city" id="city" viewBox="0 0 1600 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+</header>
+
+<main>
+<!-- ============ COMPÉTENCES ============ -->
+<style>
+.skills{position:relative;padding-block:clamp(48px,6vw,88px)}
+.skills h2{margin-bottom:clamp(20px,3vw,36px)}
+.pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,7fr);gap:8px 32px;align-items:start;padding-block:26px}
+.pair svg{display:block;height:46px;width:calc(100% + max(16px,4vw,(100vw - 1240px)/2 + 4vw));margin-left:calc(-1*max(16px,4vw,(100vw - 1240px)/2 + 4vw))}
+.pair .fl{animation:flow 1.1s linear infinite}@keyframes flow{to{stroke-dashoffset:-15}}
+.pair h3{font:800 34px/1 SofiaX,"Arial Narrow",sans-serif;padding-top:6px}
+.pair ul{columns:2;column-gap:32px;padding-top:8px}.pair li{break-inside:avoid;padding-bottom:9px;line-height:1.4}
+.pair .big{columns:auto;display:flex;flex-wrap:wrap;gap:2px 26px;padding-top:4px}.big li{font-size:24px;font-weight:700;padding-bottom:4px}
+@media(max-width:820px){.pair{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}.pair svg{grid-row:1/3}.pair ul{columns:1}}
+@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr);padding-block:18px}.pair svg{grid-row:auto;width:72vw}}
+</style>
+<section class="skills" id="competences"><div class="in">
+  <h2>Compétences</h2>
+  <div class="pair" data-live><svg data-c="--or" aria-hidden="true"></svg><h3>Réseau</h3><ul>
+    <li>TCP/IP, adressage IPv4 et IPv6</li><li>Routage RIP et OSPF, notions de BGP</li><li>Configuration de matériel Cisco</li><li>Routeurs : interfaces et routage</li><li>ACL et NAT</li><li>Sécurisation de l'accès</li></ul></div>
+  <div class="pair" data-live><svg data-c="--ve" aria-hidden="true"></svg><h3>Administration système</h3><ul>
+    <li>Installation et configuration de Linux (Debian)</li><li>Gestion des utilisateurs et des droits</li><li>Partitionnement et gestion des disques</li><li>Scripts shell et Python</li><li>Sécurisation</li></ul></div>
+  <div class="pair" data-live><svg data-c="--bl" aria-hidden="true"></svg><h3>Langages</h3><ul class="big"><li>Java</li><li>C</li><li>SQL</li><li>HTML5</li><li>CSS3</li></ul></div>
+  <div class="pair" data-live><svg data-c="--br" aria-hidden="true"></svg><h3>Méthodes et outils</h3><ul class="big"><li>Agile (Scrum)</li><li>Git</li><li>GitHub</li><li>Bases de données</li></ul></div>
+</div></section>
+
+<!-- ============ LIGNE DE COMMANDE ============ -->
+<style>
+.cli{background:light-dark(#0c2536,#06131c);color:#eaf6fc;padding-block:clamp(48px,6vw,88px);overflow:hidden}
+.cli .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px clamp(32px,6vw,90px);align-items:center}
+.cli h2{margin-bottom:10px}.cli p{color:#a9c3d2;margin-bottom:24px}
+.lap{position:relative;z-index:1}
+.scr{background:#031019;border:10px solid #2b4c60;border-bottom-width:14px;border-radius:14px 14px 0 0}
+.tabs{display:flex;gap:4px;padding:8px 8px 0;background:#143347}
+.tabs button{min-height:44px;padding:0 18px;border:0;border-radius:7px 7px 0 0;background:none;color:#a9c3d2;font:650 16px/1 Sofia,system-ui,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#031019;color:#fff}.tabs button:hover{color:#fff}
+#tty{margin:0;padding:16px 18px;min-height:292px;font:14.500px/1.72 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#tty i{font-style:normal;color:#8fd3f2}#tty b{font-weight:400;color:#7ee2a8}#tty u{text-decoration:none;visibility:hidden}
+#tty s{display:inline-block;width:.55em;height:1.1em;margin-right:-.55em;vertical-align:text-bottom;background:var(--or);text-decoration:none;animation:cur 1.1s steps(1) infinite}
+@keyframes cur{50%{opacity:0}}
+.base{height:16px;margin-inline:-3.500%;border-radius:3px 3px 14px 14px;background:linear-gradient(#5b7f95 35%,#3a5d72 35%)}
+.rack{display:block;width:100%;height:auto;overflow:visible}
+.rack .led{animation:led 1.4s steps(1) infinite}@keyframes led{0%,100%{opacity:1}35%{opacity:.15}50%{opacity:1}70%{opacity:.15}}
+.rack .fan{transform-origin:center;animation:spin 1.6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:820px){.cli .in{grid-template-columns:minmax(0,1fr)}.rack{max-width:400px;margin-inline:auto}.rack .cons{display:none}}
+@media(max-width:560px){#tty{font-size:13px;padding:14px 12px;min-height:330px}}
+</style>
+<section class="cli" data-live id="cli"><div class="in">
+  <div><h2>En ligne de commande</h2><p>Deux sessions d'exemple : configurer un routeur, préparer un serveur.</p>
+    <div class="lap"><div class="scr"><div class="tabs"><button type="button" id="tc" aria-pressed="true">Routeur Cisco</button><button type="button" id="td" aria-pressed="false">Serveur Debian</button></div><pre id="tty"></pre></div><div class="base"></div></div></div>
+  <svg class="rack" id="rack" viewBox="0 0 400 480" role="img" aria-label="Baie réseau avec panneau de brassage, commutateurs, routeur et serveur"></svg>
+</div></section>
+
+<!-- ============ PROJETS (à activer) ============
+Pour ajouter vos projets : copiez ce bloc sous cette ligne de commentaire et remplissez-le.
+<section class="path"><div class="in"><h2>Projets</h2>
+  <ol><li><time>2026</time><div><h3><a href="https://github.com/CYWorkingAccount/NOM-DU-DEPOT">Nom du projet</a></h3><p>Ce que fait le projet, les technologies utilisées, votre rôle.</p></div></li></ol>
+</div></section>
+-->
+
+<!-- ============ PARCOURS ============ -->
+<style>
+.path{background:var(--pale);padding-block:clamp(48px,6vw,88px)}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px clamp(32px,5vw,72px)}
+.path h2{margin-bottom:24px}
+.path ol{margin:0;padding:0;list-style:none}
+.path li{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:4px 20px;padding:20px 0;border-top:1px solid var(--line)}
+.path time{font-weight:700}.path li p{color:var(--soft)}.path li p b{color:var(--ink);font-weight:650}
+.path li svg{display:block;width:100%;height:auto;border-radius:10px}
+.path .x li{grid-template-columns:7.6em minmax(0,1fr) 148px;align-items:start}
+.path .open{background:var(--or);color:var(--night);border:0;border-radius:10px;padding:22px 20px;margin-inline:-20px}.path .open p{color:inherit}
+.path .open+li{border:0}
+.grad{display:block;width:100%;max-width:420px;height:auto;margin-top:12px;overflow:visible}
+.tas{animation:tas 2.6s ease-in-out infinite alternate;transform-origin:50% 0}@keyframes tas{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.hop{animation:hop 2.6s ease-in-out infinite alternate}@keyframes hop{from{transform:none}to{transform:translateY(-9px)}}
+.card1{animation:kan 7s ease-in-out infinite}@keyframes kan{0%,12%{transform:none}28%,48%{transform:translate(42px,4px)}66%,92%{transform:translate(84px,-6px)}100%{transform:translate(84px,-6px);opacity:0}}
+.hitl{animation:hitl 2.4s linear infinite}.hitr{animation:hitr 2.4s linear infinite;animation-delay:-1.1s}
+@keyframes hitl{0%{transform:translateX(-34px);opacity:0}15%{opacity:1}55%{transform:translateX(10px)}100%{transform:translate(-30px,-22px);opacity:0}}
+@keyframes hitr{0%{transform:translateX(34px);opacity:0}15%{opacity:1}55%{transform:translateX(-10px)}100%{transform:translate(30px,-22px);opacity:0}}
+.lock{animation:lock 4.8s ease-in-out infinite}@keyframes lock{0%,18%{transform:translateY(-6px)}30%,100%{transform:none}}
+.ln{animation:ln 5s steps(14) infinite}@keyframes ln{0%{transform:scaleX(0)}25%,90%{transform:none}100%{transform:scaleX(0)}}.ln{transform-origin:0 50%}
+.swing{transform-origin:50% 0;animation:tas 1.9s ease-in-out infinite alternate}
+.turn{animation:turn 4s ease-in-out infinite alternate}@keyframes turn{from{transform:scaleX(1)}to{transform:scaleX(.72)}}.turn{transform-origin:50% 50%}
+.path .form li{grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.path .x li{grid-template-columns:minmax(0,1fr) 112px}.path .x time{grid-column:1/-1}.path li{grid-template-columns:minmax(0,1fr)}.path .open{margin-inline:0}}
+</style>
+<section class="path" id="parcours"><div class="in two">
+  <div><h2>Expériences</h2><ol class="x">
+    <li class="open"><time datetime="2027-04-05">5 avril 2027</time><div><h3>Stage en réseaux, 10 semaines</h3><p>Cette ligne est libre. <a href="#contact">Et si c'était chez vous ?</a></p></div><svg data-live viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="110" fill="#0c2536"/><path d="M112 0h26l22 74H70z" fill="#ffffff14"/><path d="M0 92h160v18H0z" fill="#173f5a"/><rect x="20" y="20" width="62" height="42" rx="4" fill="#8fd3f2"/><path d="M82 24v34a4 4 0 0 1-4 4H44z" fill="#5fb4da"/><rect x="28" y="29" width="26" height="4" rx="2" fill="#0c2536" class="ln"/><rect x="28" y="38" width="38" height="4" rx="2" fill="#0c2536" class="ln" style="animation-delay:.5s"/><rect x="28" y="47" width="20" height="4" rx="2" fill="#ff7a2e" class="ln" style="animation-delay:1s"/><path d="M46 62h10v8H46z" fill="#5b7f95"/><path d="M6 70h92v7H6z" fill="#fff"/><path d="M12 77h6v24h-6zM86 77h6v24h-6z" fill="#c3d9e5"/><g class="turn"><path d="M112 34h30a6 6 0 0 1 6 6v28h-42V40a6 6 0 0 1 6-6z" fill="#ff7a2e"/><path d="M130 34h12a6 6 0 0 1 6 6v28h-18z" fill="#d95f18"/><rect x="102" y="70" width="50" height="9" rx="4" fill="#ff7a2e"/></g><path d="M124 79h6v14h-6zM108 93h38v4h-38z" fill="#c3d9e5"/><circle cx="111" cy="100" r="4" fill="#fff"/><circle cx="143" cy="100" r="4" fill="#fff"/></svg></li>
+    <li><time datetime="2026-01">Janvier 2026</time><div><h3>Projet agile, IUT de Lille</h3><p>Développement d'un logiciel en équipe, avec la méthode Scrum.</p></div><svg data-live viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="110" fill="#8fd3f2"/><path d="M30 92l-8 18h6l8-18zM130 92l8 18h-6l-8-18z" fill="#8f5c35"/><rect x="17" y="14" width="134" height="82" rx="5" fill="#0c253633"/><rect x="12" y="9" width="136" height="84" rx="5" fill="#fff"/><path d="M56 16v70M102 16v70" stroke="#c3d9e5" stroke-width="2"/><path d="M20 20h22M64 20h24M110 20h18" stroke="#0c2536" stroke-width="4" stroke-linecap="round"/><rect x="19" y="56" width="28" height="24" fill="#2176c7"/><rect x="65" y="60" width="28" height="22" fill="#ffd27a"/><rect x="110" y="58" width="28" height="24" fill="#1f9d55"/><g class="card1"><rect x="19" y="29" width="28" height="23" fill="#ff7a2e"/><path d="M24 36h17M24 43h11" stroke="#0c2536" stroke-width="2.500"/></g></svg></li>
+    <li><time datetime="2025">2025</time><div><h3>Forum InCyber, Lille</h3><p>Participation au forum européen de référence sur la cybersécurité et le numérique sécurisé.</p></div><svg data-live viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="110" fill="#2176c7"/><path d="M0 24h34M0 60h26M0 92h40M160 18h-32M160 56h-26M160 90h-38" stroke="#8fd3f2" stroke-width="3" opacity=".55"/><g fill="#8fd3f2"><circle cx="34" cy="24" r="5"/><circle cx="40" cy="92" r="5"/><circle cx="128" cy="18" r="5"/><circle cx="122" cy="90" r="5"/></g><path d="M84 12l36 12v30c0 24-16 39-36 47C64 93 48 78 48 54V24z" fill="#0c253644"/><path d="M80 8l36 12v30c0 24-16 39-36 47C60 89 44 74 44 50V20z" fill="#fff"/><path d="M80 8l36 12v30c0 24-16 39-36 47z" fill="#cfe9f6"/><g class="lock"><path d="M70 50V40a10 10 0 0 1 20 0v10" fill="none" stroke="#0c2536" stroke-width="6"/></g><rect x="62" y="48" width="36" height="27" rx="4" fill="#ff7a2e"/><circle cx="80" cy="59" r="4" fill="#0c2536"/><path d="M78 60h4l1 9h-6z" fill="#0c2536"/><circle class="hitl" cx="30" cy="54" r="5" fill="#ff7a2e"/><circle class="hitr" cx="130" cy="44" r="5" fill="#ff7a2e"/></svg></li>
+    <li><time datetime="2024-10-22">22 octobre 2024</time><div><h3>Coding Camp, Epitech</h3><p>Atelier intensif de programmation et de résolution de problèmes en équipe.</p></div><svg data-live viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="110" fill="#ffd27a"/><path d="M0 88h160v22H0z" fill="#eab14c"/><rect x="34" y="14" width="92" height="66" rx="6" fill="#0c2536"/><rect x="40" y="20" width="80" height="54" rx="2" fill="#12405c"/><rect class="ln" x="47" y="27" width="30" height="5" rx="2.5" fill="#ff7a2e" style="animation-delay:0s"/><rect class="ln" x="54" y="36" width="46" height="5" rx="2.5" fill="#8fd3f2" style="animation-delay:0.4s"/><rect class="ln" x="54" y="45" width="34" height="5" rx="2.5" fill="#fff" style="animation-delay:0.8s"/><rect class="ln" x="54" y="54" width="50" height="5" rx="2.5" fill="#7ee2a8" style="animation-delay:1.2s"/><rect class="ln" x="47" y="63" width="18" height="5" rx="2.5" fill="#ff7a2e" style="animation-delay:1.6s"/><path d="M22 80h116l8 10a3 3 0 0 1-3 4H17a3 3 0 0 1-3-4z" fill="#5b7f95"/><path d="M66 82h28l2 5H64z" fill="#3a5d72"/></svg></li>
+    <li><time datetime="2023">Depuis 2023</time><div><h3>Commerçant sur les marchés, Lille et Roubaix</h3><p>Gestion de stand, tenue de caisse, relation client et vente directe.</p></div><svg data-live viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="110" fill="#8fd3f2"/><circle cx="136" cy="12" r="0"/><path d="M0 96h160v14H0z" fill="#5fb4da"/><path d="M17 30h5v70h-5zM138 30h5v70h-5z" fill="#6d4426"/><circle cx="30" cy="66" r="6" fill="#ff7a2e"/><circle cx="41" cy="64" r="6" fill="#ff7a2e"/><circle cx="52" cy="66" r="6" fill="#ff7a2e"/><circle cx="69" cy="66" r="6" fill="#1f9d55"/><circle cx="80" cy="64" r="6" fill="#1f9d55"/><circle cx="91" cy="66" r="6" fill="#1f9d55"/><circle cx="108" cy="66" r="6" fill="#d63a2f"/><circle cx="119" cy="64" r="6" fill="#d63a2f"/><circle cx="130" cy="66" r="6" fill="#d63a2f"/><path d="M20 68h36v10H20zM59 68h36v10H59zM98 68h36v10H98z" fill="#c98a5a"/><path d="M12 78h136v24H12z" fill="#8f5c35"/><path d="M96 78h52v24H96z" fill="#6d4426"/><path d="M12 78h136v4H12z" fill="#b87b4c"/><path d="M10.0 14h17.5v24a8.75 8.75 0 0 1-17.5 0z" fill="#ff7a2e"/><path d="M27.5 14h17.5v24a8.75 8.75 0 0 1-17.5 0z" fill="#fff"/><path d="M45.0 14h17.5v24a8.75 8.75 0 0 1-17.5 0z" fill="#ff7a2e"/><path d="M62.5 14h17.5v24a8.75 8.75 0 0 1-17.5 0z" fill="#fff"/><path d="M80.0 14h17.5v24a8.75 8.75 0 0 1-17.5 0z" fill="#ff7a2e"/><path d="M97.5 14h17.5v24a8.75 8.75 0 0 1-17.5 0z" fill="#fff"/><path d="M115.0 14h17.5v24a8.75 8.75 0 0 1-17.5 0z" fill="#ff7a2e"/><path d="M132.5 14h17.5v24a8.75 8.75 0 0 1-17.5 0z" fill="#fff"/><path d="M10 14h140v6H10z" fill="#0c2536" opacity=".16"/><g class="swing"><path d="M79 42v8" stroke="#0c2536" stroke-width="2"/><rect x="66" y="49" width="26" height="13" rx="2" fill="#fff"/><path d="M71 55.500h16" stroke="#0c2536" stroke-width="3"/></g></svg></li>
+  </ol></div>
+  <div class="form"><h2>Formation</h2><ol>
+    <li><time datetime="2025">Depuis 2025, 2<sup>e</sup> année en cours</time><h3>BUT Informatique, IUT de Lille</h3><p>Parcours Déploiement d'applications communicantes et sécurisées.</p></li>
+    <li><time datetime="2025">2025</time><h3>Baccalauréat général, mention bien</h3><p>Lycée international Montebello. Spécialités <b>Mathématiques</b> et <b>Numérique et sciences informatiques (NSI)</b>, section européenne anglais.</p></li>
+  </ol>
+  <svg class="grad" data-live viewBox="0 0 420 290" aria-hidden="true"><ellipse cx="216" cy="272" rx="176" ry="14" fill="#0c253626"/>
+    <path d="M60 226h290a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6H60z" fill="#2176c7"/><path d="M60 232h286v32H60a16 16 0 0 1 0-32z" fill="#fff"/><path d="M62 240h284M58 248h288M62 256h284" stroke="#c3d9e5" stroke-width="2"/><path d="M60 226a22 22 0 0 0 0 44h14v-6H60a16 16 0 0 1 0-32h14v-6z" fill="#185a9b"/>
+    <path d="M86 184h270a20 20 0 0 1 0 42H86a6 6 0 0 1-6-6v-30a6 6 0 0 1 6-6z" fill="#ff7a2e"/><path d="M300 184h56a20 20 0 0 1 0 42h-56z" fill="#d95f18"/><text x="106" y="213" font-family="Sofia,sans-serif" font-weight="750" font-size="22" fill="#0c2536">Mathématiques</text>
+    <path d="M76 144h252a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H76a20 20 0 0 1 0-40z" fill="#1f9d55"/><path d="M280 144h48a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6h-48z" fill="#177a41"/><text x="96" y="172" font-family="Sofia,sans-serif" font-weight="750" font-size="22" fill="#fff">NSI</text>
+    <g class="hop"><path d="M138 84v38c0 12 132 12 132 0V84z" fill="#173f5a"/><path d="M204 84v47c36 0 66-3 66-9V84z" fill="#0c2536"/><path d="M204 24l128 46-128 46L76 70z" fill="#2d6f95"/><path d="M204 70l128 0-128 46z" fill="#1d5474"/><path d="M204 70l88 14" stroke="#ff7a2e" stroke-width="5" stroke-linecap="round"/><g class="tas"><path d="M292 84v34" stroke="#ff7a2e" stroke-width="5"/><path d="M284 116h16l5 28h-26z" fill="#ff7a2e"/></g></g></svg></div>
+</div></section>
+
+<!-- ============ À CÔTÉ ============ -->
+<style>
+.me{padding-block:clamp(48px,6vw,88px)}
+.tri{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px clamp(28px,4vw,64px)}
+.tri h2{font-size:clamp(34px,3.6vw,44px);margin-bottom:16px}
+.lang{display:flex;gap:36px}.lang dt{font-weight:650}.lang div{display:flex;flex-direction:column-reverse}.lang dd{font:800 clamp(72px,7vw,96px)/.85 SofiaX,"Arial Narrow",sans-serif;color:light-dark(#1b67b0,#8fd3f2)}
+.tri li{font-size:19px;padding-block:3px}.qual{columns:2;column-gap:24px}
+.fun{grid-column:1/-1}.fun>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.fun figure{margin:0}.fun svg{display:block;width:100%;height:auto;border-radius:12px}.fun figcaption{font-size:19px;font-weight:700;padding-top:8px}
+.grip{transform-box:view-box!important;transform-origin:120px 140px;animation:grip 1.7s ease-in-out infinite alternate}@keyframes grip{0%{transform:rotate(-4deg)}45%{transform:rotate(3deg)}60%{transform:rotate(1deg)}100%{transform:rotate(5deg)}}
+.shot{animation:shot 3.4s infinite}.spin{transform-origin:center;animation:spin 1.1s linear infinite}
+@keyframes shot{0%,8%{transform:none}13%{transform:translate(18px,-42px)}18%{transform:translate(36px,-75px)}23%{transform:translate(55px,-98px)}28%{transform:translate(73px,-111px)}33%{transform:translate(91px,-115px)}38%{transform:translate(110px,-109px)}43%{transform:translate(128px,-93px)}48%{transform:translate(146px,-68px)}53%{transform:translate(146px,-30px)}58%{transform:translate(146px,8px)}65%{transform:translate(146px,-20px)}72%{transform:translate(146px,8px)}77%{transform:translate(146px,0)}82%{transform:translate(146px,8px);opacity:1}88%,92%{transform:translate(146px,8px);opacity:0}93%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+.net{transform-origin:50% 0;animation:nett 3.4s infinite}@keyframes nett{0%,47%,62%,100%{transform:none}52%{transform:scaleY(1.25)}57%{transform:scaleY(.9)}}
+.kn{animation:kn 4.6s ease-in-out infinite}@keyframes kn{0%,14%{transform:none}30%{transform:translateY(-80px)}42%,72%{transform:translate(40px,-80px)}86%{transform:translate(40px,0)}96%,100%{transform:none}}
+.pw{animation:pw 4.6s infinite}@keyframes pw{0%,37%{opacity:1;transform:none}43%,90%{opacity:0;transform:translate(16px,-10px) rotate(50deg)}100%{opacity:1}}
+.flip{transform-origin:0 50%;animation:flip 3.8s ease-in-out infinite}@keyframes flip{0%,20%{transform:none}48%{transform:scaleX(0) skewY(-4deg)}76%,100%{transform:scaleX(-1)}}
+.steam{animation:steam 3s ease-out infinite}@keyframes steam{from{transform:translateY(6px);opacity:0}40%{opacity:.8}to{transform:translateY(-12px);opacity:0}}
+@media(max-width:820px){.fun>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.tri{grid-template-columns:minmax(0,1fr)}.fun>div{gap:14px}}
+</style>
+<section class="me"><div class="in tri">
+  <div><h2>Langues</h2><dl class="lang"><div><dt>Anglais</dt><dd>B2</dd></div><div><dt>Arabe</dt><dd>B1</dd></div></dl></div>
+  <div><h2>Au travail</h2><ul class="qual"><li>Rigoureux et organisé</li><li>Esprit d'équipe</li><li>Discipliné</li><li>Gestion du stress</li><li>Capacité d'adaptation</li><li>Persévérance</li></ul></div>
+  <div class="fun"><h2>En dehors</h2><div><figure><svg data-live viewBox="0 0 240 170" aria-hidden="true"><rect width="240" height="170" fill="#8fd3f2"/><path d="M0 108h240v62H0z" fill="#ff7a2e"/><ellipse cx="120" cy="142" rx="112" ry="24" fill="#ffd27a"/><ellipse cx="120" cy="142" rx="92" ry="18" fill="#ff7a2e"/><ellipse cx="120" cy="147" rx="76" ry="8" fill="#0c253640"/><g class="grip"><g transform="matrix(-1 0 0 1 240 0)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M72 94L50 112 36 140" stroke="#9a6040" stroke-width="13"/><path d="M36 141h-9" stroke="#0c2536" stroke-width="10"/><path d="M74 94l22 18-8 30" stroke="#9a6040" stroke-width="14"/><path d="M88 143h10" stroke="#0c2536" stroke-width="10"/><path d="M73 93l14 12M72 93L102 68" stroke="#d63a2f" stroke-width="23"/><circle cx="106" cy="50" r="12" fill="#9a6040"/><path d="M95 48a12 12 0 0 1 21-6" stroke="#2a1a12" stroke-width="5"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M72 94L50 112 36 140" stroke="#e0a878" stroke-width="13"/><path d="M36 141h-9" stroke="#0c2536" stroke-width="10"/><path d="M74 94l22 18-8 30" stroke="#e0a878" stroke-width="14"/><path d="M88 143h10" stroke="#0c2536" stroke-width="10"/><path d="M73 93l14 12M72 93L102 68" stroke="#2176c7" stroke-width="23"/><circle cx="106" cy="50" r="12" fill="#e0a878"/><path d="M95 48a12 12 0 0 1 21-6" stroke="#2a1a12" stroke-width="5"/></g><path transform="matrix(-1 0 0 1 240 0)" d="M100 70l22 12 18-16" fill="none" stroke="#9a6040" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 70l22 12 18-16" fill="none" stroke="#e0a878" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></svg><figcaption>Lutte</figcaption></figure><figure><svg data-live viewBox="0 0 240 170" aria-hidden="true"><rect width="240" height="170" fill="#2176c7"/><path d="M0 146h240v24H0z" fill="#c98a5a"/><path d="M0 146h240v4H0z" fill="#e0a878"/><path d="M214 40h9v106h-9z" fill="#0c2536"/><rect x="204" y="12" width="12" height="58" rx="2" fill="#fff"/><path d="M210 12h4a2 2 0 0 1 2 2v54a2 2 0 0 1-2 2h-4z" fill="#c3d9e5"/><path d="M168 60h38" stroke="#b8480f" stroke-width="5"/><g class="shot"><g class="spin"><circle cx="42" cy="128" r="15" fill="#ff7a2e"/><path d="M27 128h30M42 113v30M32 117c7 7 7 15 0 22M52 117c-7 7-7 15 0 22" fill="none" stroke="#0c2536" stroke-width="2"/></g></g><g class="net" fill="none" stroke="#fff" stroke-width="2.500"><path d="M169 62l7 32M207 62l-7 32M181 62l-5 32M195 62l5 32M181 62l12 32M195 62l-12 32M171 72h34M174 84h28"/></g><path d="M166 62h42" stroke="#ff7a2e" stroke-width="5" stroke-linecap="round"/></svg><figcaption>Basket</figcaption></figure><figure><svg data-live viewBox="0 0 240 170" aria-hidden="true"><rect width="240" height="170" fill="#1f9d55"/><rect y="5" width="240" height="160" fill="#2fb468"/><rect x="40" y="5" width="40" height="40" fill="#eaf6e8"/><rect x="120" y="5" width="40" height="40" fill="#eaf6e8"/><rect x="200" y="5" width="40" height="40" fill="#eaf6e8"/><rect x="0" y="45" width="40" height="40" fill="#eaf6e8"/><rect x="80" y="45" width="40" height="40" fill="#eaf6e8"/><rect x="160" y="45" width="40" height="40" fill="#eaf6e8"/><rect x="40" y="85" width="40" height="40" fill="#eaf6e8"/><rect x="120" y="85" width="40" height="40" fill="#eaf6e8"/><rect x="200" y="85" width="40" height="40" fill="#eaf6e8"/><rect x="0" y="125" width="40" height="40" fill="#eaf6e8"/><rect x="80" y="125" width="40" height="40" fill="#eaf6e8"/><rect x="160" y="125" width="40" height="40" fill="#eaf6e8"/><g transform="translate(120 45)"><g class="pw"><path d="M11 35h18c0-7-4-8-5-14a7 7 0 1 0-8 0c-1 6-5 7-5 14z" fill="#fff" stroke="#0c2536" stroke-width="2"/></g></g><g transform="translate(200 5)"><path d="M9 35h22l-2-7c-1-6 1-8 1-14H10c0 6 2 8 1 14zM10 14V6h5v4h3V6h4v4h3V6h5v8z" fill="#fff" stroke="#0c2536" stroke-width="2" stroke-linejoin="round"/></g><g transform="translate(40 45)"><path d="M11 35h18c0-7-4-8-5-14a7 7 0 1 0-8 0c-1 6-5 7-5 14z" fill="#0c2536"/></g><g transform="translate(80 125)"><g class="kn"><path d="M9 35h23c1-12 0-23-11-27l-2-5-4 5C9 11 6 17 4 22l4 4 7-4c0 5-5 7-6 13z" fill="#0c2536"/><circle cx="16" cy="14" r="1.800" fill="#fff"/></g></g></svg><figcaption>Échecs</figcaption></figure><figure><svg data-live viewBox="0 0 240 170" aria-hidden="true"><rect width="240" height="170" fill="#8f5c35"/><path d="M0 118h240v52H0z" fill="#6d4426"/><ellipse cx="112" cy="144" rx="96" ry="10" fill="#0c253640"/><path d="M18 50h96v92H18zM110 50h96v92h-96z" fill="#0c2536"/><path d="M24 44c30-8 66-8 88 4v90c-22-12-58-12-88-4z" fill="#fff"/><path d="M200 44c-30-8-66-8-88 4v90c22-12 58-12 88-4z" fill="#e2eef4"/><path d="M36 58c22-4 44-4 64 3M36 72c22-4 44-4 64 3M36 86c22-4 44-4 64 3M36 100c22-4 44-4 50 1M124 61c20-7 42-7 64-3M124 75c20-7 42-7 64-3M124 89c20-7 42-7 64-3M124 103c20-7 30-7 44-5" fill="none" stroke="#a9c3d2" stroke-width="4" stroke-linecap="round"/><path class="flip" d="M112 48c22-12 54-12 84-5v90c-30-7-62-7-84 5z" fill="#fff" stroke="#c3d9e5" stroke-width="1.500"/><g><path class="steam" d="M222 84c-5-6 5-10 0-17" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M208 94h26v20a12 12 0 0 1-12 12h-2a12 12 0 0 1-12-12z" fill="#ff7a2e"/><path d="M224 94h10v20a12 12 0 0 1-10 12z" fill="#d95f18"/></g></svg><figcaption>Lecture</figcaption></figure></div></div>
+</div></section>
+</main>
+
+<!-- ============ CONTACT ============ -->
+<style>
+.end{background:var(--or);color:var(--night);padding-block:clamp(48px,6vw,88px) 28px}
+.end h2{font-size:clamp(44px,6.4vw,80px);max-width:14em}
+.mail{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-block:26px 40px}
+.mail a{font-size:clamp(20px,3.2vw,34px);font-weight:750;overflow-wrap:anywhere}
+.end .btn{background:var(--night);color:#fff}.end :focus-visible{outline-color:var(--night)}
+.end{overflow:hidden}.end .go{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:24px 40px;align-items:center}
+.rj{display:block;width:100%;height:auto;overflow:visible}
+.rj .plug{transform:translateX(120px);transition:transform .9s cubic-bezier(.5,0,.2,1) .35s}.rj.on .plug{transform:none}
+.rj .ok{fill:#42616f}.rj.on .ok{animation:lit 0s 1.200s forwards}.rj.on .act{animation:lit 0s 1.200s forwards,led 1.1s 1.300s steps(1) infinite}@keyframes lit{to{fill:#4be38b}}
+@media(max-width:820px){.end .go{grid-template-columns:minmax(0,1fr)}.rj{max-width:300px}}
+.end footer{display:flex;flex-wrap:wrap;gap:6px 32px;border-top:1px solid #0c253655;padding-top:18px;font-weight:600}
+.end footer a{display:inline-flex;min-height:28px}
+</style>
+<section class="end" id="contact"><div class="in">
+  <div class="go"><div><h2>Un stage réseaux à pourvoir au printemps 2027 ? Écrivez-moi.</h2>
+  <div class="mail"><a href="mailto:chekalilyoussef1@gmail.com?subject=Stage%20r%C3%A9seaux%202027">chekalilyoussef1@gmail.com</a><button class="btn" id="copy" type="button">Copier l'adresse</button></div></div>
+  <svg class="rj" data-live viewBox="0 0 360 230" aria-hidden="true">
+    <path d="M90 66h50v100H90z" fill="#06131c"/><g class="plug"><path d="M240 116H2400" stroke="#0c253633" stroke-width="30" transform="translate(0 9)"/><path d="M240 116H2400" stroke="#8fd3f2" stroke-width="30"/><path d="M240 110H2400" stroke="#c9ebfa" stroke-width="5"/><path d="M196 88h46l26 12v32l-26 12h-46z" fill="#2176c7"/><path d="M196 120h72v12l-26 12h-46z" fill="#185a9b"/>
+      <path d="M98 80h104v72H98z" fill="#eaf6fc"/><path d="M98 132h104v20H98z" fill="#c3d9e5"/><g stroke-width="6"><path d="M124 92h78" stroke="#ff7a2e"/><path d="M124 104h78" stroke="#1f9d55"/><path d="M124 116h78" stroke="#2176c7"/><path d="M124 128h78" stroke="#8f5c35"/></g><path d="M102 88h22v8h-22zM102 100h22v8h-22zM102 112h22v8h-22zM102 124h22v8h-22z" fill="#ffd27a"/><path d="M112 80l62-18 6 6-38 12z" fill="#c3d9e5"/></g>
+    <path d="M0 20h140v46H96v100h44v46H0z" fill="#0c2536"/><path d="M0 20h140v10H0z" fill="#173f5a"/><path d="M96 66h44v6H96zM96 160h44v6H96z" fill="#06131c"/><circle class="ok" cx="28" cy="52" r="8"/><circle class="ok act" cx="54" cy="52" r="8"/><text x="20" y="196" font-family="Sofia,sans-serif" font-weight="700" font-size="17" fill="#8fd3f2">Port 1</text>
+  </svg></div>
+  <footer><span>19 ans</span><span>Loos (59120)</span><span>Permis B</span><a href="https://github.com/CYWorkingAccount/">github.com/CYWorkingAccount</a></footer>
+</div></section>
+
+<script>
+{
+/* ---------- Mini-réseau : plus court chemin (Dijkstra, comme OSPF) ---------- */
+const svg=document.getElementById('net'),routeEl=document.getElementById('route'),fix=document.getElementById('fix');
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),small=matchMedia('(max-width:560px)');
+const wide={w:760,h:500,r:94,p:{V:[42,250],R1:[150,250],R2:[258,82],R3:[258,418],R4:[424,82],R5:[424,418],R6:[500,250],Y:[656,250]}};
+const tall={w:400,h:640,r:84,p:{V:[200,34],R1:[200,128],R2:[78,216],R3:[322,216],R4:[78,352],R5:[322,352],R6:[200,434],Y:[200,552]}};
+const links=[['R1','R2',10],['R1','R3',10],['R2','R3',10],['R2','R4',10],['R3','R5',20],['R4','R5',10],['R4','R6',10],['R5','R6',10]].map(([a,b,c])=>({a,b,c,up:true}));
+let lay,path=[],t0=0,raf=0,seen=true;
+
+function solve(){
+  const d={R1:0},prev={},todo=new Set(['R1','R2','R3','R4','R5','R6']);
+  while(todo.size){
+    let n=null;for(const k of todo)if(d[k]!==undefined&&(n===null||d[k]<d[n]))n=k;
+    if(n===null)break;todo.delete(n);
+    for(const l of links){if(!l.up)continue;const m=l.a===n?l.b:l.b===n?l.a:null;
+      if(m&&todo.has(m)&&(d[m]===undefined||d[n]+l.c<d[m])){d[m]=d[n]+l.c;prev[m]=n}}
+  }
+  if(d.R6===undefined)return{hops:[],cost:0};
+  const hops=['R6'];while(hops[0]!=='R1')hops.unshift(prev[hops[0]]);
+  return{hops,cost:d.R6};
+}
+const router=(n,[x,y],i)=>`<g transform="translate(${x} ${y})" pointer-events="none"><g class="rt" style="animation-delay:${i*.13}s"><ellipse cy="25" cx="5" rx="35" ry="12" fill="#0c253630"/><path d="M-33-9V14A33 13 0 0 0 33 14V-9Z" fill="#12405c"/><path d="M8 4V26.600A33 13 0 0 0 33 14V-9Z" fill="#0c2c41"/><ellipse cy="-9" rx="33" ry="13" fill="#2d7fae"/><path d="M-20-9H-6M-15-12l-6 3 6 3M20-9H6M15-12l6 3-6 3M0-18v6M0 0v-6" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><text y="17" text-anchor="middle" font-size="16" style="fill:#fff">${n}</text></g></g>`;
+
+function draw(focus){
+  lay=small.matches?tall:wide;const P=lay.p,{hops,cost}=solve();
+  const on=l=>hops.some((h,i)=>i&&((hops[i-1]===l.a&&h===l.b)||(hops[i-1]===l.b&&h===l.a)));
+  const ln=(a,b,s)=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" ${s}/>`;
+  const ok=hops.length>0,cab=`stroke="${ok?'#ff7a2e':'var(--ink)'}" stroke-width="${ok?7:4}"`;
+  let s=ln('V','R1',cab)+ln('R6','Y',cab);
+  links.forEach((l,i)=>{
+    const A=P[l.a],B=P[l.b],x=(A[0]+B[0])/2,y=(A[1]+B[1])/2,use=on(l);
+    s+=`<g class="lk" data-i="${i}" role="button" tabindex="0" aria-pressed="${!l.up}" aria-label="Lien ${l.a} vers ${l.b}, coût ${l.c}, ${l.up?'actif':'coupé'}">${ln(l.a,l.b,'class="hit"')}`
+      +(l.up?ln(l.a,l.b,`stroke="${use?'#ff7a2e':'var(--ink)'}" stroke-width="${use?7:4}" class="wire" pathLength="1" style="animation-delay:${.3+i*.09}s"`)
+        +`<rect x="${x-19}" y="${y-14}" width="38" height="28" rx="6" fill="${use?'#ff7a2e':'var(--bg)'}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" ${use?'style="fill:#0c2536"':''}>${l.c}</text>`
+        :ln(l.a,l.b,'stroke="var(--ink)" stroke-width="3" stroke-dasharray="3 10" opacity=".55"')
+        +`<circle cx="${x}" cy="${y}" r="16" fill="#0c2536"/><path d="M${x-6} ${y-6}l12 12M${x+6} ${y-6}l-12 12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`)+'</g>';
+  });
+  ['R1','R2','R3','R4','R5','R6'].forEach((n,i)=>s+=router(n,P[n],i));
+  const [vx,vy]=P.V,[yx,yy]=P.Y,r=lay.r,iw=r*2,side=lay===tall;
+  s+=`<g pointer-events="none"><g transform="translate(${vx} ${vy})"><path d="M-12 26h24l4 8h-32z" fill="#0c2c41"/><rect x="-32" y="-22" width="64" height="46" rx="6" fill="#12405c"/><rect x="-26" y="-16" width="52" height="34" rx="2" fill="#e2f4fc"/><path d="M-26 18 26-16V18z" fill="#c3e6f6"/><text ${side?'x="44" y="7"':'y="58" text-anchor="middle"'} font-size="19">Vous</text></g>`
+    +`<defs><clipPath id="cp"><circle cx="${yx}" cy="${yy}" r="${r-7}"/></clipPath></defs><circle cx="${yx+6}" cy="${yy+9}" r="${r}" fill="#0c253630"/><circle cx="${yx}" cy="${yy}" r="${r}" fill="#fff"/><image href="photo.jpg" x="${yx-iw/2}" y="${yy-iw*.625}" width="${iw}" height="${iw*506/394}" preserveAspectRatio="xMidYMin slice" clip-path="url(#cp)"><title>Portrait de Youssef Chekalil</title></image></g>`;
+  s+=`<g id="pk" pointer-events="none" visibility="hidden"><rect x="-17" y="-12" width="34" height="24" rx="4" fill="#fff" stroke="#0c2536" stroke-width="3"/><path d="M-15-9 0 3 15-9" fill="none" stroke="#0c2536" stroke-width="3" stroke-linejoin="round"/></g>`;
+  svg.setAttribute('viewBox',`0 0 ${lay.w} ${lay.h}`);svg.innerHTML=s;
+  routeEl.textContent=ok?`Route : ${hops.join(' → ')}, coût ${cost}`:'Plus aucune route : rétablissez un lien pour me joindre';
+  fix.disabled=links.every(l=>l.up);
+  path=[];
+  if(ok){const pts=['V',...hops,'Y'].map(n=>P[n]);for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]];let L=Math.hypot(b[0]-a[0],b[1]-a[1]),k=1;if(i===pts.length-1){k=(L-r+4)/L;L*=k}path.push({a,b,L,k})}}
+  t0=performance.now();
+  if(focus!=null)svg.querySelector(`[data-i="${focus}"]`)?.focus();
+  go();
+}
+function tick(now){
+  raf=0;const pk=document.getElementById('pk');if(!pk||!path.length||calm.matches||!seen)return;
+  const total=path.reduce((s,p)=>s+p.L,0),span=total/210*1000,e=(now-t0)%(span+900);
+  if(e>span)pk.setAttribute('visibility','hidden');
+  else{let d=e/span*total;for(const p of path){if(d<=p.L){const f=d/p.L*p.k;pk.setAttribute('transform',`translate(${p.a[0]+(p.b[0]-p.a[0])*f} ${p.a[1]+(p.b[1]-p.a[1])*f})`);pk.setAttribute('visibility','visible');break}d-=p.L}}
+  raf=requestAnimationFrame(tick);
+}
+function go(){if(!raf)raf=requestAnimationFrame(tick)}
+const flip=(g,keep)=>{const i=+g.dataset.i;links[i].up=!links[i].up;draw(keep?i:null)};
+svg.addEventListener('click',e=>{const g=e.target.closest('.lk');if(g)flip(g,false)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.lk');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flip(g,true)}});
+fix.addEventListener('click',()=>{links.forEach(l=>l.up=true);draw()});
+small.addEventListener('change',()=>draw());calm.addEventListener('change',()=>draw());
+const io=new IntersectionObserver(en=>{seen=en[0].isIntersecting;if(seen)go()});io.observe(svg);
+svg.classList.add('intro');draw();t0+=1500;setTimeout(()=>svg.classList.remove('intro'),1700);
+
+/* ---------- La ville : pignons flamands et beffroi ---------- */
+{
+  const G=210,rnd=(a=>()=>(a=a*16807%2147483647)/2147483647)(59120);
+  const gable=(x,w,h,t)=>{const y=G-h,c=x+w/2;
+    if(t===0){const n=4,sx=w/2/n,sy=h*.085;let d=`M${x} ${G}V${y}`,yy=y;for(let i=1;i<=n;i++){yy-=sy;d+=`V${yy}H${i<n?x+i*sx:c+sx*.6}`}for(let i=n-1;i>=0;i--){yy+=sy;d+=i?`V${yy}H${x+w-(i-1)*sx}`:''}return d+`V${G}Z`}
+    if(t===1)return`M${x} ${G}V${y}C${x+w*.22} ${y} ${x+w*.1} ${y-h*.2} ${x+w*.32} ${y-h*.24}C${x+w*.36} ${y-h*.38} ${x+w*.64} ${y-h*.38} ${x+w*.68} ${y-h*.24}C${x+w*.9} ${y-h*.2} ${x+w*.78} ${y} ${x+w} ${y}V${G}Z`;
+    return`M${x} ${G}V${y}L${c} ${y-w*.55}L${x+w} ${y}V${G}Z`};
+  const row=(col,lo,hi,win)=>{let o='',x=-20,k=0;while(x<1620){const w=46+rnd()*34,h=lo+rnd()*(hi-lo),t=k++%3;
+      o+=`<path d="${gable(x,w,h,t)}" fill="${col}"/><path d="M${x+w*.72} ${G}V${G-h}H${x+w}V${G}Z" fill="#0c2536" opacity=".1"/>`;
+      if(win)for(let r=0;r*25<h-30;r++)for(let c=0;c<3;c++)if(rnd()>.28)o+=`<rect class="w" x="${x+w*(.16+c*.27)}" y="${G-h+9+r*25}" width="${w*.14}" height="14" rx="1" style="animation-delay:${(-rnd()*9).toFixed(1)}s"/>`;
+      x+=w}return o};
+  const belfry=x=>`<g fill="var(--near)"><path d="M${x-27} ${G}V84H${x+27}V${G}Z"/><path d="M${x-33} 84h66v-8h-66zM${x-21} 76V46h42v30zM${x-26} 46h52v-6h-52zM${x-13} 40V22h26v18z"/><path d="M${x-15} 22C${x-13} 8 ${x-4} 8 ${x} 0C${x+4} 8 ${x+13} 8 ${x+15} 22Z"/></g><path d="M${x+8} ${G}V84h19V${G}ZM${x+6} 76V46h15v30z" fill="#0c2536" opacity=".16"/><g fill="var(--win)"><path d="M${x-14} 72V60a5 5 0 0 1 10 0v12zM${x+4} 72V60a5 5 0 0 1 10 0v12z"/><circle cx="${x}" cy="106" r="13"/></g><path d="M${x} 98v8l6 4" stroke="var(--near)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  document.getElementById('city').innerHTML=row('var(--far)',86,128,false)+belfry(505)+row('var(--near)',46,82,true);
+}
+
+/* ---------- Paires torsadées ---------- */
+const W=420,T=92,mid=23,amp=10;
+const half=(i,sg)=>{const x=W-34-(i+1)*T/2,q=T/2;return`M${x} ${mid}C${x+q*.36} ${mid-sg*amp*1.36} ${x+q*.64} ${mid-sg*amp*1.36} ${x+q} ${mid}`};
+for(const el of document.querySelectorAll('.pair svg')){
+  const c=`var(${el.dataset.c})`;let a='';
+  const solid=d=>`<path d="${d}" stroke="var(--bg)" stroke-width="16"/><path d="${d}" stroke="${c}" stroke-width="12"/>`;
+  const strip=d=>solid(d)+`<path d="${d}" stroke="#fff" stroke-width="8.500"/><path d="${d}" stroke="${c}" stroke-width="9" stroke-dasharray="5 10" class="fl"/>`;
+  const tips=[[-1,solid],[1,strip]].map(([k,f])=>{const y=mid+k*9,d=`M${W-35} ${mid}C${W-28} ${mid} ${W-28} ${y} ${W-18} ${y}`;return`<path d="M${W-20} ${y}H${W-3}" stroke="#d98b52" stroke-width="5" stroke-linecap="round"/>`+f(d)}).join('');
+  for(let i=0;i<40;i++){const s=i%2?1:-1;a+=i%2?solid(half(i,s))+strip(half(i,-s)):strip(half(i,-s))+solid(half(i,s))}
+  el.setAttribute('viewBox',`0 0 ${W} 46`);el.setAttribute('preserveAspectRatio','xMaxYMid meet');el.style.overflow='visible';
+  el.innerHTML=`<g fill="none">${a}${tips}</g>`;
+}
+
+/* ---------- Baie réseau ---------- */
+{
+  const led=(x,y,c,k)=>`<circle class="led" cx="${x}" cy="${y}" r="2.800" fill="${c}" style="animation-delay:${-(k*37%29)/10}s;animation-duration:${.9+k*13%9/7}s"/>`;
+  const unit=(y,h)=>`<rect x="46" y="${y}" width="308" height="${h}" rx="3" fill="#1d4a65"/><rect x="46" y="${y}" width="308" height="4" rx="2" fill="#3b7293"/><circle cx="54" cy="${y+h/2}" r="2.500" fill="#0c2536"/><circle cx="346" cy="${y+h/2}" r="2.500" fill="#0c2536"/>`;
+  const ports=(y,k,lit)=>{let o='';for(let i=0;i<12;i++){const x=82+i*20;o+=`<rect x="${x}" y="${y}" width="15" height="13" rx="1.500" fill="#06131c"/>`+(lit?led(x+7.500,y-6,i%5===3?'#ff7a2e':'#4be38b',i*3+k):'')}return o};
+  const C=['#ff7a2e','#1f9d55','#4aa3ee','#b87b4c','#eaf6fc'];
+  let s=`<rect x="22" y="8" width="356" height="452" rx="8" fill="#31566b"/><rect x="36" y="22" width="328" height="424" fill="#081b28"/><path d="M40 460h30v12H40zM330 460h30v12h-30z" fill="#31566b"/>`;
+  s+=unit(36,40)+ports(52,0,false)+unit(124,48)+ports(146,1,true)+unit(212,48)+ports(234,5,true);
+  [0,2,3,5,8,10].forEach((p,i)=>{const a=89+p*20,b=89+[1,0,4,6,7,11][i]*20;s+=`<path d="M${a} 60C${a} 112 ${b} 98 ${b} 150" fill="none" stroke="${C[i%5]}" stroke-width="5" stroke-linecap="round"/>`});
+  [2,5,9].forEach((p,i)=>{const a=89+p*20,b=89+[3,4,10][i]*20;s+=`<path d="M${a} 154C${a} 204 ${b} 188 ${b} 238" fill="none" stroke="${C[(i+2)%5]}" stroke-width="5" stroke-linecap="round"/>`});
+  s+=unit(272,50)+`<text x="70" y="304" font-family="Sofia,sans-serif" font-weight="700" font-size="17" fill="#eaf6fc">R1</text>`+[0,1,2].map(i=>`<rect x="${226+i*34}" y="292" width="22" height="18" rx="2" fill="#06131c"/>`+led(237+i*34,285,'#4be38b',i*7+2)).join('')+`<rect x="112" y="290" width="26" height="20" rx="2" fill="#8fd3f2"/><rect x="117" y="294" width="16" height="12" fill="#06131c"/>`;
+  s+=unit(334,96);for(let i=0;i<4;i++)s+=`<rect x="70" y="${346+i*19}" width="150" height="14" rx="2" fill="#0f3146"/><path d="M78 ${353+i*19}h96" stroke="#31566b" stroke-width="3" stroke-dasharray="3 4"/>`+led(208,353+i*19,i===2?'#ff7a2e':'#4be38b',i*11+4);
+  s+=[0,1].map(i=>`<circle cx="${258+i*52}" cy="382" r="22" fill="#06131c"/><g class="fan"><circle cx="${258+i*52}" cy="382" r="18" fill="none"/><path d="M${258+i*52} 382m0-4c-9-5-8-13 0-14 6 1 5 8 0 14zm3.500 6c9-4 16 1 13 8-4 5-9 1-13-8zm-7 0c-1 10-9 13-13 7-2-6 5-8 13-7z" fill="#5b7f95"/></g>`).join('');
+  s+=`<path class="cons" d="M124 300C110 336 60 326 20 330S-60 400-130 396" fill="none" stroke="#8fd3f2" stroke-width="8" stroke-linecap="round"/>`;
+  document.getElementById('rack').innerHTML=s;
+}
+
+/* ---------- Terminal : chaque ligne = [invite, commande] ou [null, réponse] ---------- */
+{
+  const runs={
+    tc:[['R1# ','configure terminal'],['R1(config)# ','router ospf 1'],['R1(config-router)# ','network 10.0.12.0 0.0.0.255 area 0'],['R1(config-router)# ','exit'],['R1(config)# ','access-list 10 permit 192.168.1.0 0.0.0.255'],['R1(config)# ','ip nat inside source list 10 interface g0/1 overload'],['R1(config)# ','end'],['R1# ','ping 10.0.46.6'],[null,'!!!!!'],[null,'Success rate is 100 percent (5/5)']],
+    td:[['root@debian:~# ','useradd -m -s /bin/bash stagiaire'],['root@debian:~# ','mkfs.ext4 -q /dev/sdb1'],['root@debian:~# ','mount /dev/sdb1 /srv'],['root@debian:~# ','chown stagiaire: /srv'],['root@debian:~# ','chmod 750 /srv'],['root@debian:~# ','stat -c "%U %a" /srv'],[null,'stagiaire 750']]};
+  const tty=document.getElementById('tty'),box=document.getElementById('cli'),B=['tc','td'].map(i=>document.getElementById(i));
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  let cur='tc',timer=0,begun=false;
+  const show=(line,ch)=>{let o='';runs[cur].forEach(([p,c],i)=>{
+      const tag=p===null?t=>`<b>${esc(t)}</b>`:t=>esc(t),pr=p?`<i>${esc(p)}</i>`:'';
+      o+=i<line?pr+tag(c):i===line?pr+tag(c.slice(0,ch))+'<s></s>'+(ch<c.length?`<u>${esc(c.slice(ch))}</u>`:''):`<u>${esc((p||'')+c)}</u>`;o+='\n'});tty.innerHTML=o.slice(0,-1)};
+  const end=()=>show(runs[cur].length-1,999);
+  const play=()=>{clearTimeout(timer);if(calm.matches)return end();let l=0,c=0;
+    const step=()=>{const row=runs[cur][l];show(l,c);if(!row)return;
+      if(row[0]===null||c>=row[1].length){if(l===runs[cur].length-1)return end();const out=runs[cur][l+1][0]===null;l++;c=runs[cur][l][0]===null?999:0;timer=setTimeout(step,out?480:300)}
+      else{c++;timer=setTimeout(step,26+Math.random()*34)}};step()};
+  B.forEach(b=>b.addEventListener('click',()=>{cur=b.id;B.forEach(x=>x.setAttribute('aria-pressed',x===b));play()}));
+  end();
+  const see=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!begun){begun=true;play()}},{threshold:.45});see.observe(box);
+}
+
+/* ---------- Animations actives seulement à l'écran ---------- */
+const live=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{threshold:.15});
+document.querySelectorAll('[data-live]').forEach(e=>live.observe(e));
+
+/* ---------- Copier l'adresse ---------- */
+const copy=document.getElementById('copy');
+copy.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('chekalilyoussef1@gmail.com');copy.textContent='Adresse copiée'}
+  catch{copy.textContent='Copie bloquée : sélectionnez l\'adresse'}
+  setTimeout(()=>copy.textContent='Copier l\'adresse',2500);
+});
+}
+</script>
+</body>
+</html>
