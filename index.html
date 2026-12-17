@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Youssef Chekalil</title>
-<meta name="claude:search" content="CV en ligne et portfolio illustré d'un étudiant en BUT Informatique qui cherche un stage en réseaux. On y coupe les liens d'un mini-réseau interactif, on regarde des commandes Cisco et Debian se taper dans un terminal, puis on parcourt compétences, parcours, loisirs et contact. Dessins animés bleu ciel et orange, aux couleurs des câbles Ethernet.">
+<meta name="claude:search" content="CV en ligne et portfolio illustré d'un étudiant en BUT Informatique qui cherche un stage en réseaux. On y coupe les liens d'un mini-réseau interactif, on tape des commandes dans un terminal relié à ce réseau, puis on parcourt compétences, parcours, loisirs et contact. Dessins animés bleu ciel et orange, aux couleurs des câbles Ethernet.">
 <meta name="description" content="Étudiant en 2e année de BUT Informatique à l'IUT de Lille, je cherche un stage en réseaux de 10 semaines à partir du 5 avril 2027.">
 <meta property="og:title" content="Youssef Chekalil, stage réseaux 2027">
 <meta property="og:description" content="BUT Informatique à l'IUT de Lille. Réseaux, Linux, sécurité. Disponible 10 semaines dès le 5 avril 2027.">
 <!-- Image affichée quand on partage le lien. Changez l'adresse si votre site en a une autre. -->
-<meta property="og:image" content="https://cyworkingaccount.github.io/apercu.png">
+<meta property="og:image" content="https://cyworkingaccount.github.io/CVNumerique/apercu.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238fd3f2'/%3E%3Cpath d='M7 23 16 9l9 14' fill='none' stroke='%230c2536' stroke-width='3'/%3E%3Ccircle cx='16' cy='9' r='5' fill='%23ff7a2e'/%3E%3Ccircle cx='7' cy='23' r='4' fill='%230c2536'/%3E%3Ccircle cx='25' cy='23' r='4' fill='%230c2536'/%3E%3C/svg%3E">
 <style>
@@ -18,7 +18,7 @@
 @font-face{font-family:SofiaX;src:url(fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d29);--ink:light-dark(#0c2536,#eaf6fc);--soft:light-dark(#42596a,#a9c3d2);--console:light-dark(#8fd3f2,#0f4a68);--pale:light-dark(#e2f4fc,#10293a);--line:light-dark(#0c253626,#eaf6fc2e);--or:#ff7a2e;--ve:#1f9d55;--bl:#2176c7;--br:#8f5c35;--night:#0c2536}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:60px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sofia,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 .in{max-width:1240px;margin-inline:auto;padding-inline:max(16px,4vw)}
 h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
@@ -49,13 +49,15 @@ a{color:inherit;text-underline-offset:.2em}
 #net.intro .rt{animation:pop .45s both cubic-bezier(.3,1.5,.5,1)}
 @keyframes wire{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes pop{from{transform:scale(0)}to{transform:none}}
-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding-block:10px}
+nav{position:sticky;top:0;z-index:5;background:var(--console)}
+nav .in{display:flex;justify-content:space-between;align-items:center;gap:0 24px;padding-block:8px}
 nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-decoration:none}nav a:hover{text-decoration:underline}
-nav div{display:flex;gap:22px}
+nav .in div{display:flex;gap:22px}
 .duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 40px;align-items:center;padding-block:clamp(12px,1.6vw,24px) 12px}
 h1{font-size:clamp(60px,8.4vw,112px);line-height:.84;letter-spacing:-.01em}
 .lead{font-size:clamp(19px,1.7vw,22px);line-height:1.42;margin-block:22px 26px;max-width:32em}
-.acts{display:flex;flex-wrap:wrap;gap:12px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}.acts+.acts{margin-top:12px}
+.go2{background:light-dark(#fff,#eaf6fc);color:var(--night)}.go2:hover{background:var(--or)}@media(max-width:460px){.acts .btn{padding-inline:16px}}
 .pri{background:var(--night);color:#fff}.pri:hover{background:#173f5a}
 .sec{border-color:currentColor}.sec:hover{background:light-dark(#ffffff66,#ffffff1f)}
 #net{display:block;width:100%;height:auto;overflow:visible}
@@ -67,23 +69,24 @@ h1{font-size:clamp(60px,8.4vw,112px);line-height:.84;letter-spacing:-.01em}
 #fix{min-height:44px;padding-inline:16px;font-size:16px;background:none;color:inherit;border-color:currentColor}#fix:disabled{opacity:0;pointer-events:none}
 @media(max-width:560px){#fix:disabled{display:none}}
 @media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}.city{margin-top:8px}}
-@media(max-width:460px){nav>a{display:none}nav div{width:100%;justify-content:space-between;gap:12px}}
+@media(max-width:560px){nav .in>a{display:none}nav .in div{width:100%;justify-content:space-between;gap:8px;font-size:clamp(14.5px,4.1vw,17px)}}
 </style>
+<nav aria-label="Navigation principale"><div class="in">
+  <a href="#accueil">Youssef Chekalil</a>
+  <div><a href="#competences">Compétences</a><a href="#experiences">Expériences</a><a href="#formation">Formation</a><a href="#contact">Contact</a></div>
+</div></nav>
 <header class="hero" id="accueil" data-live>
 <svg class="sky" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
   <path class="cloud" d="M90 150a26 26 0 0 1 8-50a38 38 0 0 1 72-10a38 38 0 0 1 44 60z"/>
   <path class="cloud b" d="M560 92a20 20 0 0 1 6-38a30 30 0 0 1 56-8a29 29 0 0 1 34 46z"/>
   <path class="cloud" d="M1090 118a28 28 0 0 1 10-54a42 42 0 0 1 78-8a40 40 0 0 1 46 62z"/>
 </svg><div class="in">
-  <nav aria-label="Navigation principale">
-    <a href="#accueil">Youssef Chekalil</a>
-    <div><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></div>
-  </nav>
   <div class="duo">
     <div>
       <h1>Youssef Chekalil</h1>
       <p class="lead">Étudiant en 2<sup>e</sup> année de BUT Informatique à l'IUT de Lille, je cherche un <b>stage en réseaux de 10 semaines, à partir du 5 avril 2027</b>.</p>
-      <div class="acts"><a class="btn pri" href="mailto:chekalilyoussef1@gmail.com?subject=Stage%20r%C3%A9seaux%202027">M'écrire</a><a class="btn sec" href="https://github.com/CYWorkingAccount/">Voir mon GitHub</a></div>
+      <div class="acts"><a class="btn pri" href="mailto:chekalilyoussef1@gmail.com?subject=Stage%20r%C3%A9seaux%202027">M'écrire</a><a class="btn sec" id="pdf" href="CV_Youssef_Chekalil.pdf">CV en PDF</a><a class="btn sec" href="https://github.com/CYWorkingAccount/">GitHub</a></div>
+      <div class="acts"><a class="btn go2" href="#experiences">Mes expériences</a><a class="btn go2" href="#formation">Ma formation</a></div>
     </div>
     <div>
       <svg id="net" viewBox="0 0 760 500" role="group" aria-label="Mini-réseau de six routeurs entre vous et Youssef. Chaque lien peut être coupé."></svg>
@@ -126,7 +129,7 @@ h1{font-size:clamp(60px,8.4vw,112px);line-height:.84;letter-spacing:-.01em}
 .lap{position:relative;z-index:1}
 .scr{background:#031019;border:10px solid #2b4c60;border-bottom-width:14px;border-radius:14px 14px 0 0}
 .tabs{display:flex;gap:4px;padding:8px 8px 0;background:#143347}
-.tabs button{min-height:44px;padding:0 18px;border:0;border-radius:7px 7px 0 0;background:none;color:#a9c3d2;font:650 16px/1 Sofia,system-ui,sans-serif;cursor:pointer}
+.tabs button{white-space:nowrap;min-height:44px;padding:0 18px;border:0;border-radius:7px 7px 0 0;background:none;color:#a9c3d2;font:650 16px/1 Sofia,system-ui,sans-serif;cursor:pointer}
 .tabs button[aria-pressed=true]{background:#031019;color:#fff}.tabs button:hover{color:#fff}
 #tty{margin:0;padding:16px 18px;min-height:292px;font:14.500px/1.72 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 #tty i{font-style:normal;color:#8fd3f2}#tty b{font-weight:400;color:#7ee2a8}#tty u{text-decoration:none;visibility:hidden}
@@ -136,12 +139,20 @@ h1{font-size:clamp(60px,8.4vw,112px);line-height:.84;letter-spacing:-.01em}
 .rack{display:block;width:100%;height:auto;overflow:visible}
 .rack .led{animation:led 1.4s steps(1) infinite}@keyframes led{0%,100%{opacity:1}35%{opacity:.15}50%{opacity:1}70%{opacity:.15}}
 .rack .fan{transform-origin:center;animation:spin 1.6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+#sh{height:var(--h,292px);display:flex;flex-direction:column;font:14.500px/1.6 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+#sh[hidden],#tty[hidden]{display:none}
+#log{flex:1;margin:0;padding:14px 18px 4px;overflow:auto;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}#log i{font-style:normal;color:#8fd3f2}#log b{font-weight:400;color:#7ee2a8}
+#sh form{display:flex;align-items:center;gap:8px;padding:0 18px}#sh label{color:#8fd3f2}
+#cmd{flex:1;min-height:44px;border:0;background:none;color:#fff;font:inherit;font-size:16px;caret-color:var(--or)}#cmd:focus{outline:none}#sh form:focus-within{box-shadow:inset 0 2px var(--or)}
+#tips{display:flex;gap:8px;overflow-x:auto;padding:8px 18px 12px}
+#tips button{flex:none;min-height:44px;padding:0 14px;border:1px solid #42616f;border-radius:7px;background:none;color:#cfe9f6;font:inherit;cursor:pointer}#tips button:hover{background:#143347}
 @media(max-width:820px){.cli .in{grid-template-columns:minmax(0,1fr)}.rack{max-width:400px;margin-inline:auto}.rack .cons{display:none}}
-@media(max-width:560px){#tty{font-size:13px;padding:14px 12px;min-height:330px}}
+@media(max-width:560px){#tty{font-size:13px;padding:14px 12px;min-height:330px}#sh{font-size:13px}#log{padding-inline:12px}#sh form,#tips{padding-inline:12px}.tabs button{padding:0 11px;font-size:15px}}
 </style>
 <section class="cli" data-live id="cli"><div class="in">
-  <div><h2>En ligne de commande</h2><p>Deux sessions d'exemple : configurer un routeur, préparer un serveur.</p>
-    <div class="lap"><div class="scr"><div class="tabs"><button type="button" id="tc" aria-pressed="true">Routeur Cisco</button><button type="button" id="td" aria-pressed="false">Serveur Debian</button></div><pre id="tty"></pre></div><div class="base"></div></div></div>
+  <div><h2>En ligne de commande</h2><p>Deux sessions d'exemple, puis la vôtre : tapez vos commandes, le réseau du haut de page répond.</p>
+    <div class="lap"><div class="scr"><div class="tabs"><button type="button" id="tc" aria-pressed="true">Cisco</button><button type="button" id="td" aria-pressed="false">Debian</button><button type="button" id="tm" aria-pressed="false">À vous de taper</button></div><pre id="tty"></pre>
+      <div id="sh" hidden><pre id="log" tabindex="0" role="log" aria-label="Réponses du terminal"></pre><form id="ask"><label for="cmd">R1#</label><input id="cmd" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="aide" aria-label="Commande"></form><div id="tips"></div></div></div><div class="base"></div></div></div>
   <svg class="rack" id="rack" viewBox="0 0 400 480" role="img" aria-label="Baie réseau avec panneau de brassage, commutateurs, routeur et serveur"></svg>
 </div></section>
 
@@ -156,7 +167,8 @@ Pour ajouter vos projets : copiez ce bloc sous cette ligne de commentaire et rem
 <style>
 .path{background:var(--pale);padding-block:clamp(48px,6vw,88px)}
 .two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px clamp(32px,5vw,72px)}
-.path h2{margin-bottom:24px}
+.path h2{margin-bottom:24px;width:fit-content}
+.path :target{scroll-margin-top:28px}.path :target>h2{box-shadow:inset 0 -.26em var(--or)}
 .path ol{margin:0;padding:0;list-style:none}
 .path li{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:4px 20px;padding:20px 0;border-top:1px solid var(--line)}
 .path time{font-weight:700}.path li p{color:var(--soft)}.path li p b{color:var(--ink);font-weight:650}
@@ -180,14 +192,14 @@ Pour ajouter vos projets : copiez ce bloc sous cette ligne de commentaire et rem
 @media(max-width:560px){.path .x li{grid-template-columns:minmax(0,1fr) 112px}.path .x time{grid-column:1/-1}.path li{grid-template-columns:minmax(0,1fr)}.path .open{margin-inline:0}}
 </style>
 <section class="path" id="parcours"><div class="in two">
-  <div><h2>Expériences</h2><ol class="x">
+  <div id="experiences"><h2>Expériences</h2><ol class="x">
     <li class="open"><time datetime="2027-04-05">5 avril 2027</time><div><h3>Stage en réseaux, 10 semaines</h3><p>Cette ligne est libre. <a href="#contact">Et si c'était chez vous ?</a></p></div><svg data-live viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="110" fill="#0c2536"/><path d="M112 0h26l22 74H70z" fill="#ffffff14"/><path d="M0 92h160v18H0z" fill="#173f5a"/><rect x="20" y="20" width="62" height="42" rx="4" fill="#8fd3f2"/><path d="M82 24v34a4 4 0 0 1-4 4H44z" fill="#5fb4da"/><rect x="28" y="29" width="26" height="4" rx="2" fill="#0c2536" class="ln"/><rect x="28" y="38" width="38" height="4" rx="2" fill="#0c2536" class="ln" style="animation-delay:.5s"/><rect x="28" y="47" width="20" height="4" rx="2" fill="#ff7a2e" class="ln" style="animation-delay:1s"/><path d="M46 62h10v8H46z" fill="#5b7f95"/><path d="M6 70h92v7H6z" fill="#fff"/><path d="M12 77h6v24h-6zM86 77h6v24h-6z" fill="#c3d9e5"/><g class="turn"><path d="M112 34h30a6 6 0 0 1 6 6v28h-42V40a6 6 0 0 1 6-6z" fill="#ff7a2e"/><path d="M130 34h12a6 6 0 0 1 6 6v28h-18z" fill="#d95f18"/><rect x="102" y="70" width="50" height="9" rx="4" fill="#ff7a2e"/></g><path d="M124 79h6v14h-6zM108 93h38v4h-38z" fill="#c3d9e5"/><circle cx="111" cy="100" r="4" fill="#fff"/><circle cx="143" cy="100" r="4" fill="#fff"/></svg></li>
     <li><time datetime="2026-01">Janvier 2026</time><div><h3>Projet agile, IUT de Lille</h3><p>Développement d'un logiciel en équipe, avec la méthode Scrum.</p></div><svg data-live viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="110" fill="#8fd3f2"/><path d="M30 92l-8 18h6l8-18zM130 92l8 18h-6l-8-18z" fill="#8f5c35"/><rect x="17" y="14" width="134" height="82" rx="5" fill="#0c253633"/><rect x="12" y="9" width="136" height="84" rx="5" fill="#fff"/><path d="M56 16v70M102 16v70" stroke="#c3d9e5" stroke-width="2"/><path d="M20 20h22M64 20h24M110 20h18" stroke="#0c2536" stroke-width="4" stroke-linecap="round"/><rect x="19" y="56" width="28" height="24" fill="#2176c7"/><rect x="65" y="60" width="28" height="22" fill="#ffd27a"/><rect x="110" y="58" width="28" height="24" fill="#1f9d55"/><g class="card1"><rect x="19" y="29" width="28" height="23" fill="#ff7a2e"/><path d="M24 36h17M24 43h11" stroke="#0c2536" stroke-width="2.500"/></g></svg></li>
     <li><time datetime="2025">2025</time><div><h3>Forum InCyber, Lille</h3><p>Participation au forum européen de référence sur la cybersécurité et le numérique sécurisé.</p></div><svg data-live viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="110" fill="#2176c7"/><path d="M0 24h34M0 60h26M0 92h40M160 18h-32M160 56h-26M160 90h-38" stroke="#8fd3f2" stroke-width="3" opacity=".55"/><g fill="#8fd3f2"><circle cx="34" cy="24" r="5"/><circle cx="40" cy="92" r="5"/><circle cx="128" cy="18" r="5"/><circle cx="122" cy="90" r="5"/></g><path d="M84 12l36 12v30c0 24-16 39-36 47C64 93 48 78 48 54V24z" fill="#0c253644"/><path d="M80 8l36 12v30c0 24-16 39-36 47C60 89 44 74 44 50V20z" fill="#fff"/><path d="M80 8l36 12v30c0 24-16 39-36 47z" fill="#cfe9f6"/><g class="lock"><path d="M70 50V40a10 10 0 0 1 20 0v10" fill="none" stroke="#0c2536" stroke-width="6"/></g><rect x="62" y="48" width="36" height="27" rx="4" fill="#ff7a2e"/><circle cx="80" cy="59" r="4" fill="#0c2536"/><path d="M78 60h4l1 9h-6z" fill="#0c2536"/><circle class="hitl" cx="30" cy="54" r="5" fill="#ff7a2e"/><circle class="hitr" cx="130" cy="44" r="5" fill="#ff7a2e"/></svg></li>
     <li><time datetime="2024-10-22">22 octobre 2024</time><div><h3>Coding Camp, Epitech</h3><p>Atelier intensif de programmation et de résolution de problèmes en équipe.</p></div><svg data-live viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="110" fill="#ffd27a"/><path d="M0 88h160v22H0z" fill="#eab14c"/><rect x="34" y="14" width="92" height="66" rx="6" fill="#0c2536"/><rect x="40" y="20" width="80" height="54" rx="2" fill="#12405c"/><rect class="ln" x="47" y="27" width="30" height="5" rx="2.5" fill="#ff7a2e" style="animation-delay:0s"/><rect class="ln" x="54" y="36" width="46" height="5" rx="2.5" fill="#8fd3f2" style="animation-delay:0.4s"/><rect class="ln" x="54" y="45" width="34" height="5" rx="2.5" fill="#fff" style="animation-delay:0.8s"/><rect class="ln" x="54" y="54" width="50" height="5" rx="2.5" fill="#7ee2a8" style="animation-delay:1.2s"/><rect class="ln" x="47" y="63" width="18" height="5" rx="2.5" fill="#ff7a2e" style="animation-delay:1.6s"/><path d="M22 80h116l8 10a3 3 0 0 1-3 4H17a3 3 0 0 1-3-4z" fill="#5b7f95"/><path d="M66 82h28l2 5H64z" fill="#3a5d72"/></svg></li>
     <li><time datetime="2023">Depuis 2023</time><div><h3>Commerçant sur les marchés, Lille et Roubaix</h3><p>Gestion de stand, tenue de caisse, relation client et vente directe.</p></div><svg data-live viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="110" fill="#8fd3f2"/><circle cx="136" cy="12" r="0"/><path d="M0 96h160v14H0z" fill="#5fb4da"/><path d="M17 30h5v70h-5zM138 30h5v70h-5z" fill="#6d4426"/><circle cx="30" cy="66" r="6" fill="#ff7a2e"/><circle cx="41" cy="64" r="6" fill="#ff7a2e"/><circle cx="52" cy="66" r="6" fill="#ff7a2e"/><circle cx="69" cy="66" r="6" fill="#1f9d55"/><circle cx="80" cy="64" r="6" fill="#1f9d55"/><circle cx="91" cy="66" r="6" fill="#1f9d55"/><circle cx="108" cy="66" r="6" fill="#d63a2f"/><circle cx="119" cy="64" r="6" fill="#d63a2f"/><circle cx="130" cy="66" r="6" fill="#d63a2f"/><path d="M20 68h36v10H20zM59 68h36v10H59zM98 68h36v10H98z" fill="#c98a5a"/><path d="M12 78h136v24H12z" fill="#8f5c35"/><path d="M96 78h52v24H96z" fill="#6d4426"/><path d="M12 78h136v4H12z" fill="#b87b4c"/><path d="M10.0 14h17.5v24a8.75 8.75 0 0 1-17.5 0z" fill="#ff7a2e"/><path d="M27.5 14h17.5v24a8.75 8.75 0 0 1-17.5 0z" fill="#fff"/><path d="M45.0 14h17.5v24a8.75 8.75 0 0 1-17.5 0z" fill="#ff7a2e"/><path d="M62.5 14h17.5v24a8.75 8.75 0 0 1-17.5 0z" fill="#fff"/><path d="M80.0 14h17.5v24a8.75 8.75 0 0 1-17.5 0z" fill="#ff7a2e"/><path d="M97.5 14h17.5v24a8.75 8.75 0 0 1-17.5 0z" fill="#fff"/><path d="M115.0 14h17.5v24a8.75 8.75 0 0 1-17.5 0z" fill="#ff7a2e"/><path d="M132.5 14h17.5v24a8.75 8.75 0 0 1-17.5 0z" fill="#fff"/><path d="M10 14h140v6H10z" fill="#0c2536" opacity=".16"/><g class="swing"><path d="M79 42v8" stroke="#0c2536" stroke-width="2"/><rect x="66" y="49" width="26" height="13" rx="2" fill="#fff"/><path d="M71 55.500h16" stroke="#0c2536" stroke-width="3"/></g></svg></li>
   </ol></div>
-  <div class="form"><h2>Formation</h2><ol>
+  <div class="form" id="formation"><h2>Formation</h2><ol>
     <li><time datetime="2025">Depuis 2025, 2<sup>e</sup> année en cours</time><h3>BUT Informatique, IUT de Lille</h3><p>Parcours Déploiement d'applications communicantes et sécurisées.</p></li>
     <li><time datetime="2025">2025</time><h3>Baccalauréat général, mention bien</h3><p>Lycée international Montebello. Spécialités <b>Mathématiques</b> et <b>Numérique et sciences informatiques (NSI)</b>, section européenne anglais.</p></li>
   </ol>
@@ -369,7 +381,7 @@ for(const el of document.querySelectorAll('.pair svg')){
   const runs={
     tc:[['R1# ','configure terminal'],['R1(config)# ','router ospf 1'],['R1(config-router)# ','network 10.0.12.0 0.0.0.255 area 0'],['R1(config-router)# ','exit'],['R1(config)# ','access-list 10 permit 192.168.1.0 0.0.0.255'],['R1(config)# ','ip nat inside source list 10 interface g0/1 overload'],['R1(config)# ','end'],['R1# ','ping 10.0.46.6'],[null,'!!!!!'],[null,'Success rate is 100 percent (5/5)']],
     td:[['root@debian:~# ','useradd -m -s /bin/bash stagiaire'],['root@debian:~# ','mkfs.ext4 -q /dev/sdb1'],['root@debian:~# ','mount /dev/sdb1 /srv'],['root@debian:~# ','chown stagiaire: /srv'],['root@debian:~# ','chmod 750 /srv'],['root@debian:~# ','stat -c "%U %a" /srv'],[null,'stagiaire 750']]};
-  const tty=document.getElementById('tty'),box=document.getElementById('cli'),B=['tc','td'].map(i=>document.getElementById(i));
+  const tty=document.getElementById('tty'),box=document.getElementById('cli'),B=['tc','td','tm'].map(i=>document.getElementById(i));
   const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   let cur='tc',timer=0,begun=false;
   const show=(line,ch)=>{let o='';runs[cur].forEach(([p,c],i)=>{
@@ -380,14 +392,61 @@ for(const el of document.querySelectorAll('.pair svg')){
     const step=()=>{const row=runs[cur][l];show(l,c);if(!row)return;
       if(row[0]===null||c>=row[1].length){if(l===runs[cur].length-1)return end();const out=runs[cur][l+1][0]===null;l++;c=runs[cur][l][0]===null?999:0;timer=setTimeout(step,out?480:300)}
       else{c++;timer=setTimeout(step,26+Math.random()*34)}};step()};
-  B.forEach(b=>b.addEventListener('click',()=>{cur=b.id;B.forEach(x=>x.setAttribute('aria-pressed',x===b));play()}));
+  B.forEach(b=>b.addEventListener('click',()=>{cur=b.id;B.forEach(x=>x.setAttribute('aria-pressed',x===b));if(b.id==='tm')return mine();sh.hidden=true;tty.hidden=false;play()}));
   end();
+  /* --- « À vous » : un petit interpréteur relié au réseau de l'accueil --- */
+  const sh=document.getElementById('sh'),log=document.getElementById('log'),cmd=document.getElementById('cmd'),past=[];let at=0,hello=false;
+  const say=(t,ok)=>{log.insertAdjacentHTML('beforeend',(ok?`<b>${esc(t)}</b>`:esc(t))+'\n');log.scrollTop=log.scrollHeight};
+  const mine=()=>{clearTimeout(timer);begun=true;if(!tty.hidden)sh.style.setProperty('--h',tty.offsetHeight+'px');tty.hidden=true;sh.hidden=false;
+    if(!hello){hello=true;say('Vous êtes sur R1. Tapez une commande, ou « aide ».')}
+    if(matchMedia('(pointer:fine)').matches)cmd.focus({preventScroll:true})};
+  const gi=small.matches?'Gi':'GigabitEthernet',iface={R2:gi+'0/0',R3:gi+'0/1'},net=l=>`10.0.${l.a[1]}${l.b[1]}`;
+  /* Table de routage de R1 : distances OSPF et prochains sauts, chemins à coût égal compris */
+  const table=()=>{
+    const up=links.filter(l=>l.up),d={R1:0},nh={R1:[]},R=['R1','R2','R3','R4','R5','R6'];
+    for(let k=0;k<6;k++)for(const l of up)for(const[x,y]of[[l.a,l.b],[l.b,l.a]])if(d[x]!==undefined&&(d[y]===undefined||d[x]+l.c<d[y]))d[y]=d[x]+l.c;
+    for(const n of R.filter(n=>n!=='R1'&&d[n]!==undefined).sort((a,b)=>d[a]-d[b])){const o=new Set;
+      for(const l of up){const m=l.a===n?l.b:l.b===n?l.a:null;if(m&&d[m]!==undefined&&d[m]+l.c===d[n])(m==='R1'?[n]:nh[m]).forEach(h=>o.add(h))}nh[n]=[...o]}
+    const rows=[];for(const l of up){
+      if(l.a==='R1'){rows.push(`C    ${net(l)}.0 is directly connected, ${iface[l.b]}`);continue}
+      const c=Math.min(...[l.a,l.b].map(n=>d[n]===undefined?Infinity:d[n]+l.c));if(c===Infinity)continue;
+      const h=[...new Set([l.a,l.b].filter(n=>d[n]!==undefined&&d[n]+l.c===c).flatMap(n=>nh[n]))].sort();
+      h.forEach((x,i)=>rows.push((i?' '.repeat(14):`O    ${net(l)}.0`)+` [110/${c}] via 10.0.1${x[1]}.${x[1]}, ${iface[x]}`))}
+    const n=rows.filter(x=>/^[CO]/.test(x)).length;
+    return n?`10.0.0.0/24 is subnetted, ${n} subnets\n`+rows.join('\n'):'Table vide : tous les liens de R1 sont coupés.'};
+  const list=q=>[...document.querySelectorAll(q)].map(li=>`${li.querySelector('time').textContent.trim()} : ${li.querySelector('h3').textContent.trim()}`).join('\n');
+  const where=()=>{const{hops,cost}=solve();return hops.length?`Route : ${hops.join(' → ')}, coût ${cost}`:'Plus aucune route vers Youssef.'};
+  const acts={
+    aide:()=>'show ip route    table de routage de R1, en direct\nping youssef     suis-je joignable ?\ncouper R2 R4     coupe un lien du réseau\nretablir         remet tous les liens\ncompetences, experiences, formation, contact\nclear            efface l\'écran',
+    'show ip route':table,
+    'ping youssef':()=>solve().hops.length?['!!!!!\nSuccess rate is 100 percent (5/5)',true]:'.....\nSuccess rate is 0 percent (0/5)\nTapez « retablir » pour remettre les liens.',
+    retablir:()=>{links.forEach(l=>l.up=true);draw();return where()},
+    competences:()=>[...document.querySelectorAll('.pair')].map(x=>x.querySelector('h3').textContent+' : '+[...x.querySelectorAll('li')].map(l=>l.textContent).join(' ; ')).join('\n'),
+    experiences:()=>list('#experiences li'),formation:()=>list('#formation li'),
+    contact:()=>'chekalilyoussef1@gmail.com\ngithub.com/CYWorkingAccount',
+    clear:()=>{log.textContent='';return null}};
+  const also={help:'aide','?':'aide','sh ip ro':'show ip route','sh ip route':'show ip route',ping:'ping youssef',cls:'clear',skills:'competences',mail:'contact'};
+  const exec=raw=>{
+    const c=raw.trim().replace(/\s+/g,' ');if(!c)return;past.push(c);at=past.length;
+    log.insertAdjacentHTML('beforeend',`<i>R1# </i>${esc(c)}\n`);
+    const k=c.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),m=k.match(/^couper r?([1-6])[ -]r?([1-6])$/);let o;
+    if(m){const l=links.find(l=>[l.a,l.b].sort().join()===['R'+m[1],'R'+m[2]].sort().join());
+      if(l){l.up=false;draw();o=where()}else o=`Pas de lien direct entre R${m[1]} et R${m[2]}.`}
+    else{const f=Object.hasOwn(acts,k)?acts[k]:Object.hasOwn(also,k)?acts[also[k]]:null;o=f?f():"% Commande inconnue. Tapez « aide » pour voir la liste."}
+    if(o!==null)Array.isArray(o)?say(...o):say(o)};
+  document.getElementById('ask').addEventListener('submit',e=>{e.preventDefault();exec(cmd.value);cmd.value=''});
+  cmd.addEventListener('keydown',e=>{if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;e.preventDefault();at=Math.max(0,Math.min(past.length,at+(e.key==='ArrowUp'?-1:1)));cmd.value=past[at]||''});
+  const tips=document.getElementById('tips');tips.innerHTML=['aide','show ip route','ping youssef','couper R2 R4','retablir','experiences'].map(t=>`<button type="button">${t}</button>`).join('');
+  tips.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')exec(e.target.textContent)});
   const see=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!begun){begun=true;play()}},{threshold:.45});see.observe(box);
 }
 
 /* ---------- Animations actives seulement à l'écran ---------- */
 const live=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{threshold:.15});
 document.querySelectorAll('[data-live]').forEach(e=>live.observe(e));
+
+/* Dans un aperçu hébergé ailleurs, le bouton PDF ouvre la version en ligne */
+if(location.protocol!=='file:'&&!/github\.io$|^localhost$|^127\./.test(location.hostname))document.getElementById('pdf').href='https://cyworkingaccount.github.io/CVNumerique/CV_Youssef_Chekalil.pdf';
 
 /* ---------- Copier l'adresse ---------- */
 const copy=document.getElementById('copy');
